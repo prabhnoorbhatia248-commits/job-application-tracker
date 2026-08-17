@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page">
+        <header>
+            <h1>Job Application Tracker</h1>
+            <p class="subtitle">
+                Track every internship application in one place.
+            </p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <span>Total applications</span>
+                <strong th:text="${totalCount}">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Applied</span>
+                <strong th:text="${appliedCount}">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Interviews</span>
+                <strong th:text="${interviewCount}">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Offers</span>
+                <strong th:text="${offerCount}">0</strong>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Add an application</h2>
+
+            <form action="/applications" method="post"
+                  th:object="${jobApplication}">
+                <div class="form-grid">
+                    <label class="field">
+                        Company name
+                        <input type="text" th:field="*{companyName}" required>
+                    </label>
+
+                    <label class="field">
+                        Role
+                        <input type="text" th:field="*{role}" required>
+                    </label>
+
+                    <label class="field">
+                        Application date
+                        <input type="date" th:field="*{applicationDate}" required>
+                    </label>
+
+                    <label class="field">
+                        Status
+                        <select th:field="*{status}" required>
+                            <option value="">Select a status</option>
+                            <option th:each="applicationStatus : ${statuses}"
+                                    th:value="${applicationStatus}"
+                                    th:text="${applicationStatus}">
+                            </option>
+                        </select>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    Save application
+                </button>
+            </form>
+        </section>
+
+        <section class="card table-card">
+            <div class="section-heading">
+                <h2>My applications</h2>
+
+                <form action="/" method="get" class="filter-form">
+                    <input type="text"
+                           name="search"
+                           th:value="${search}"
+                           placeholder="Search company or role">
+
+                    <select name="status">
+                        <option value=""
+                                th:selected="${selectedStatus == null}">
+                            All statuses
+                        </option>
+
+                        <option th:each="applicationStatus : ${statuses}"
+                                th:value="${applicationStatus}"
+                                th:text="${applicationStatus}"
+                                th:selected="${applicationStatus == selectedStatus}">
+                        </option>
+                    </select>
+
+                    <button class="btn btn-primary" type="submit">
+                        Filter
+                    </button>
+
+                    <a class="btn btn-secondary" href="/">
+                        Clear
+                    </a>
+                </form>
+            </div>
+
+            <p th:if="${applications.isEmpty()}">
+                No applications match your search.
+            </p>
+
+            <table th:if="${!applications.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Date applied</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="job : ${applications}">
+                        <td th:text="${job.companyName}"></td>
+                        <td th:text="${job.role}"></td>
+                        <td th:text="${job.applicationDate}"></td>
+                        <td>
+                            <span class="status" th:text="${job.status}"></span>
+                        </td>
+                        <td class="actions">
+                            <a class="btn btn-edit"
+                               th:href="@{/applications/{id}/edit(id=${job.id})}">
+                                Edit
+                            </a>
+
+                            <form class="inline-form"
+                                  th:action="@{/applications/{id}/delete(id=${job.id})}"
+                                  method="post">
+                                <button class="btn btn-delete" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

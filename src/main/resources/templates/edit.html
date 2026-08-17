@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Application</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page">
+        <header>
+            <h1>Edit Job Application</h1>
+            <p class="subtitle">
+                Update the details of this application.
+            </p>
+        </header>
+
+        <section class="card">
+            <form th:action="@{/applications/{id}/edit(id=${jobApplication.id})}"
+                  method="post"
+                  th:object="${jobApplication}">
+
+                <div class="form-grid">
+                    <label class="field">
+                        Company name
+                        <input type="text" th:field="*{companyName}" required>
+                    </label>
+
+                    <label class="field">
+                        Role
+                        <input type="text" th:field="*{role}" required>
+                    </label>
+
+                    <label class="field">
+                        Application date
+                        <input type="date" th:field="*{applicationDate}" required>
+                    </label>
+
+                    <label class="field">
+                        Status
+                        <select th:field="*{status}" required>
+                            <option th:each="status : ${statuses}"
+                                    th:value="${status}"
+                                    th:text="${status}">
+                            </option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="button-row">
+                    <button class="btn btn-primary" type="submit">
+                        Save changes
+                    </button>
+
+                    <a class="btn btn-secondary" href="/">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
