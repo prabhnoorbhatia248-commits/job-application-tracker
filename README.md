@@ -25,13 +25,3 @@ A full-stack web application for tracking internship and job applications.
 - HTML and CSS
 - Maven
 
-## Run Locally
-
-1. Clone the repository.
-
-2. Open the project folder in VS Code.
-
-3. Run:
-
-   ```powershell
-   .\mvnw.cmd spring-boot:run
